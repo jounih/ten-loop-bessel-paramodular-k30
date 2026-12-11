@@ -1,0 +1,958 @@
+\documentclass[11pt]{article}
+\usepackage[paperwidth=7.8in,paperheight=10in,inner=.88in,outer=.88in,top=.85in,bottom=.82in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{conjecture}{Conjecture}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\tabletitle}[1]{\par\medskip\noindent\textbf{#1}\par\smallskip}
+\newcommand{\nextsec}{\par}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\small PAPER J, V4}\par\medskip
+{\LARGE A vector-valued paramodular eigenform in $S_{2,4}(K(30))$\\[3pt]
+and a mod-$7$ Harder-type congruence for the\\[3pt] tenth Bessel moment}\par
+\end{center}
+\begin{abstract}
+We identify a rational quinary Hecke eigenline whose spin polynomial
+agrees with that of the twice-twisted tenth Kloosterman moment at every
+prime from 7 through 41. Its ramified Hecke eigenvalues recover the three
+cubics selected in a functional-equation test, including a dyadic linear
+factor invisible to the finite-field count. At all 91 good primes
+$ p\ne7$ through 499 the moment polynomial is congruent modulo 7 to the
+product of two Tate factors and the polynomial of a weight-eight elliptic
+newform. Exactly two of these comparisons lift modulo 49. A separate
+Eisenstein witness at 233 proves irreducibility over $\Q_7$. At all 92 good primes through 499 the reduction modulo two
+is $(1+T)^4$. In the six-letter residual action, primes through 79 exclude
+17,026 catalogued orbit fields. A direct search excludes every primitive $A_6$ or $S_6$
+orbit field tame at 3 and 5 with $v_2(d_K)\le11$ and ramification
+confined to $\{2,3,5\}$. The second elementary layer has relative rank 18 and exponent
+at most four over $\Q$. Under a symplectic realization with multiplier
+$\bar\chi_\ell^7$, Frobenius witnesses force full residual image at
+$\ell=11,13,17,19,23$ and index seven at 29.
+The global spin identification remains conjectural.
+\end{abstract}
+
+\section{The local comparison}
+Let $M_{10}$ denote the pure tenth symmetric-power moment of the
+rank-two Kloosterman sheaf, twisted by $\Q(2)$. The subscript counts
+Bessel factors in the moment convention of \cite{broadhurst,br}. Write
+$P_p(M,T)=\det(1-T\operatorname{Frob}_p\mid M)$ at a good prime, with
+the Frobenius convention in which the eigenvalues have absolute value
+$p^{w/2}$ for weight $w$. For $M_{10}$ put $m=p^7$. The alternating
+pairing and rank four give the normal form
+\begin{equation}
+ P_p(T)=1-a_pT+b_pT^2-ma_pT^3+m^2T^4. \label{eq:P}
+\end{equation}
+Thus a second trace can distinguish systems having identical first
+Hecke eigenvalues.
+
+\begin{theorem}\label{th:main}
+Let $F$ be the rational paramodular orbit specified by the quinary
+eigenline in Section~\ref{sec:line}. For $7\le p\le41$ prime,
+$P_p(M_{10},T)=P_p^{\rm spin}(F,T)$ in $\mathbf Z[T]$.
+Its ramified spin polynomials are the three products in Table~2.
+\end{theorem}
+
+The elliptic comparison has a different range. We count two extension
+degrees on the moment side for every good prime through 499. This
+makes the residual comparison possible well beyond the available
+two-operator Hecke data. Theorem~\ref{th:res} concerns $M_{10}$ on
+that larger interval.
+
+The pinned database orbit
+also agrees on all 22 available good traces through 97 and on its three
+available second eigenvalues. Seven of the ten middle coefficients in
+Table~1 extend that published comparison. At 37 the two-plane
+operator supplies the middle coefficient independently of the moment:
+\[
+ P_{37}(T)=1+18932T+61307431422T^2+37^7\cdot18932T^3+37^{14}T^4 .
+\]
+
+\nextsec
+\section{The motive and its traces}
+The pure moment construction and the Hodge numbers are those of
+Fres\'an, Sabbah and Yu \cite[Thms.~1.3, 1.8]{fsy}. Before twisting,
+the first Hodge indices are $2,4,7,9$, each with multiplicity one.
+The twist subtracts two from each index and four from the weight.
+The resulting pairs are
+\[
+ (0,7),\quad(2,5),\quad(5,2),\quad(7,0).
+\]
+In the convention $\Sym^j\otimes\det^k$, the spin indices are
+$0,k-2,j+k-1,j+2k-3$. Consequently $k=4$, $j=2$. This determines
+the cohomological weight independently of both the level search and
+the Hecke calculation. The odd conductor from the moment formula is
+$3\cdot5$. An alternating polarization constrains the image to
+symplectic similitudes. Determining the algebraic monodromy group
+requires more than this constraint.
+
+For $q=p^d$ let $\psi(x)=\exp(2\pi i\tr_{\F_q/\F_p}(x)/p)$ and set
+\[
+ K_q(c)=\sum_{x\in\F_q^\times}\psi(x+c/x).
+\]
+Define $H_0=1$, $H_1=X$, $H_r=XH_{r-1}-qH_{r-2}$. This recurrence
+computes the trace of the $r$th symmetric power from the sum and product
+of two eigenvalues. The sign convention for $K_q$ disappears in the even
+power. At the good primes in question the corrected moment trace is
+\begin{equation}
+ s_d(p)=\frac{-1-\sum_{c\in\F_q^\times}H_{10}(K_q(c))}{q^2}.
+ \label{eq:count}
+\end{equation}
+The constant removes the trivial contribution, and division by $q^2$
+implements the Tate twist. Newton's identities give
+$a_p=s_1(p)$ and $2b_p=s_1(p)^2-s_2(p)$. For example at 7 the
+extension counts begin $-104,1056868$. They give
+\[
+ b_7=\tfrac12(10816-1056868)=-523026 .
+\]
+The third and fourth counts there are $-421254392$ and
+$-2107404950972$. Applying Newton's identities again recovers
+$85648472$ and $678223072849$ as the last two coefficients of $P_7$.
+This checks the sign of the cubic term and the exponent in the
+constant term of the reciprocal polynomial.
+
+In the full panel the last two coefficients in \eqref{eq:P} come
+from reciprocity. Independent counts through degree four test this
+step at 7, 11 and 13. Counting only over the prime field would leave
+$b_p$ undetermined. In particular, a table of prime-field traces alone
+could support neither Theorem~\ref{th:main} nor the full polynomial
+congruence of Section~\ref{sec:harder}.
+
+\nextsec
+\section{A rational line in the quinary genus}\label{sec:line}
+Poor and Yuen computed paramodular forms using Siegel modular
+techniques \cite{poor}. We use instead the definite method of Rama
+and Tornar\'ia \cite{rama} and the orthogonal correspondence
+\cite{dprt,assaf}. At squarefree level 30, $k=4\ge3$ and $j=2$ is
+even. The orthogonal highest weight $(A,B)$ satisfies
+$j=2B$, $k=A-B+3$, hence $(A,B)=(2,1)$. Use the same genus as the
+level-30 database entry. Its seed has Gram matrix
+\[
+ G=\begin{pmatrix}2&-1&1&0&0\\-1&2&-1&0&0\\1&-1&2&0&0\\
+ 0&0&0&2&1\\0&0&0&1&8\end{pmatrix},\qquad \det G=60 .
+\]
+Diagonalizing $G$ gives $2,3/2,4/3,2,15/2$. The products of
+pairwise Hilbert symbols at 3 and 5 are both $-1$. Thus the associated
+definite quaternion algebra ramifies at 3 and 5, and by parity also at
+2. In the notation of \cite[\S9]{dprt} this gives $D^-=30$,
+$D^+=1$: the general-type correspondence is new at every level prime.
+Genus enumeration gives three classes.
+For each unitary divisor $d$ of 30 one sums the stabilizer invariants
+of the 35-dimensional weight module twisted by the radical character
+$\vartheta_d$ over these classes. Only $d=3,5$ contribute, with two
+dimensions each. Here $d$ labels a character of lattice stabilizers;
+the paramodular level is 30.
+
+In the seed basis, $T(7)+104I$ has a one-dimensional kernel in
+the $d=3$ block and is invertible in the $d=5$ block. Its primitive
+matching vector is $v=(-245,16)^t$. Indeed, in the first block
+\[
+ 49 T(7)=\begin{pmatrix}-15288&-156065\\-1664&-30576\end{pmatrix}.
+\]
+Multiplying by $v$ gives $49(-104)v$. Commutation of the good Hecke
+operators makes this simple rational eigenspace a common eigenline.
+The orbit appears in the database of Assaf et al.\ \cite{assaf} with
+field polynomial $X+104$ and type G.
+
+\par\noindent\begin{minipage}{\linewidth}
+\tabletitle{Table 1. Good spin polynomials in the coordinates of (\ref{eq:P}).}
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$p$ & $a_p=T(p)|_v$ & $u_p=T(p,2)|_v$ & $b_p$\\\midrule
+% BEGIN good
+7 & -104 & -194768 & -523026 \\
+11 & 1992 & -2068440 & -3104618 \\
+13 & 7324 & 3866044 & 113378382 \\
+17 & -8364 & -37674108 & -228701306 \\
+19 & -2216 & -58175720 & -208990842 \\
+23 & -86232 & 119935248 & 6169772494 \\
+29 & 33036 & -793459140 & -5739927602 \\
+31 & 256000 & 1316441536 & 68350930878 \\
+37 & -18932 & -910642964 & 61307431422 \\
+41 & -185004 & -9549326892 & -196652272490 \\
+% END good
+\bottomrule\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+Here $T(p,2)$ denotes the second $\mathrm{SO}(5)$ neighbor operator
+at $p$ (the $T_{p^2}$ data). Its normalization gives
+$b_p=p[u_p+p^4(p^2+1)]$. Acting on $v$ gives every row of Table~1.
+Substitution of \eqref{eq:count} yields the same $(a_p,b_p)$ in each
+case. This proves the good-prime assertion.
+\nextsec
+\section{The ramified primes and the dyadic completion}
+Let $n_p$ be the eigenvalue on $v$ of the ramified neighbor operator
+in the seed basis, and $\epsilon_p$ the Atkin--Lehner sign of the
+published orbit. For the squarefree normalization of \cite{assaf,rama},
+the conversion used here is
+\[
+ \lambda_p=(-1)^{[p\mid d]}(n_p+p^2),\quad h_p=\epsilon_p p^3,
+ \qquad d=3 .
+\]
+The spin denominator is
+\begin{equation}
+ (1+h_pT)\{1-(\lambda_p+h_p)T+p^7T^2\}.\label{eq:bad}
+\end{equation}
+The linear coefficient of the product is $-\lambda_p$.
+The signs come from the independent automorphic orbit record.
+
+\par\noindent\begin{minipage}{\linewidth}
+\tabletitle{Table 2. Ramified Hecke eigenvalues and spin denominators.}
+\begin{center}
+\begin{tabular}{rrrrl}\toprule
+$p$&$n_p$&$\epsilon_p$&$\lambda_p$&$P_p^{\rm spin}(F,T)$\\\midrule
+% BEGIN bad
+2 & -2 & -1 & 2 & $(1-8T)(1+6T+128T^2)$ \\
+3 & -10 & 1 & 1 & $(1+27T)(1-28T+2187T^2)$ \\
+5 & -110 & -1 & -85 & $(1-125T)(1+210T+78125T^2)$ \\
+% END bad
+\bottomrule\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+Acting by the three ramified matrices and applying \eqref{eq:bad}
+completes the proof of Theorem~\ref{th:main}. The four finite-field
+traces at 3 and 5 recover the corresponding cubics by Newton's
+identities. At 2 they recover $1+6T+128T^2$. A separate argument
+would have to identify the Frobenius action on the motive's dyadic
+inertia invariants to deduce its full local factor directly.
+
+\paragraph{A test independent of the eigenline.}
+With the odd bad factors and the good factors fixed, one can multiply
+the measured dyadic quadratic by $1+cT$, $c\in\{0,-8,8\}$.
+Probe 989 used 499 Dirichlet coefficients and compared inverse Mellin
+theta sums at $x$ and $1/x$ for $x=1.07,1.19$. For gamma factors
+$\Gamma_{\mathbf C}(s)\Gamma_{\mathbf C}(s-h)$ the kernel is
+proportional to $y^{-h/2}K_h(2\sqrt y)$, where
+$y=4\pi^2nx/\sqrt N$. Weight seven gives reflection $s\leftrightarrow8-s$.
+
+The scan took $h\in\{2,3\}$, both signs, and
+$N=2^a3^b5^c\le10^4$ with $0\le a\le8$, $0\le b,c\le3$.
+Of 1368 choices the smallest maximum relative discrepancy was
+$2.33\times10^{-15}$, at $(N,h,\epsilon)=(30,2,+1)$ with multiplier
+$1-8T$. The next discrepancy was $4.09\times10^{-4}$. PARI's
+higher-precision test reported $-112$ residual bits at both splits.
+These figures rank a finite list of hypotheses. The exact recovery
+of the same dyadic multiplier from $n_2$ is a separate prediction
+of the automorphic calculation.
+
+\nextsec
+\section{Exact reconstruction and the root-modulus test}
+Choose a generator $g$ of $\F_q^\times$. If $A_i=\psi(g^i)$, then
+\[
+ K_q(g^j)=\sum_{i\bmod(q-1)} A_i A_{j-i}.
+\]
+Thus one cyclic polynomial product supplies all parameters. The native
+kernel performs this product twice, at primitive $p$th roots of unity
+in two distinct splitting prime fields. It evaluates the recurrence
+for $H_{10}$ in each field. Since each of the eleven terms in the
+symmetric-power trace has absolute value $q^5$, the integer recovered
+from the two residues in \eqref{eq:count} satisfies
+\[
+ |s_d(p)|\le (1+11(q-1)q^5)/q^2 .
+\]
+The product of the moduli exceeds twice the integer part of this bound
+at every input. Centered Chinese remaindering therefore has a unique
+answer. The bound comes from the rank-two Kloosterman sum before taking
+the moment. It supplies no assumption about the rank-four roots being
+tested. The recorded two-degree panel took 13.8 seconds on an Apple
+M1 Max, excluding compilation.
+
+\begin{lemma}
+For real $a,b$ and $m>0$, the four reciprocal roots of
+\eqref{eq:P} have absolute value $\sqrt m$ if and only if
+\[
+ a^2-4(b-2m)\ge0,\quad 16m-a^2\ge0,\quad
+ b+2m\ge0,\quad (b+2m)^2-4ma^2\ge0 .
+\]
+\end{lemma}
+\begin{proof}
+Write the reciprocal polynomial as
+$(X^2-uX+m)(X^2-vX+m)$, where $u,v$ solve
+$Y^2-aY+b-2m=0$. A reciprocal pair on the circle has real sum in
+$[-2\sqrt m,2\sqrt m]$, and each sum in that interval gives a pair on
+the circle. Reality, inclusion of the vertex, and nonnegativity of the
+quadratic at both endpoints are necessary and sufficient. The
+endpoint conditions reduce to $b+2m\ge 2\sqrt m\,|a|$.
+\end{proof}
+All four integer margins are nonnegative at every one of the 92 good
+primes through 499. This verifies the Ramanujan--Petersson
+root condition on these moment polynomials. Put $x=a_p/\sqrt m$,
+$y=b_p/m$ and give each prime equal weight.
+
+\par\noindent\begin{minipage}{\linewidth}
+\tabletitle{Table 3. Normalized sample moments and compact-group means.}
+\begin{center}
+\begin{tabular}{lrr}\toprule
+Statistic & Prime mean & $\mathrm{USp}(4)$ Haar mean\\\midrule
+% BEGIN moments
+$x$ & 0.0062 & 0 \\
+$x^2$ & 0.8296 & 1 \\
+$x^4$ & 1.9384 & 3 \\
+$y$ & 0.8090 & 1 \\
+% END moments
+\bottomrule\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+For Haar measure, the mean of $y$ is the invariant multiplicity in
+$\bigwedge^2$ of the standard representation, namely one. The fourth
+trace moment in this sample falls well below three. No equidistribution
+or full monodromy conclusion follows from these empirical averages.
+
+\nextsec
+\section{Local obstructions in characteristic zero}
+The small primes distinguish several possible sources of a
+rank-four polynomial even before one compares traces at many primes.
+Let $Q_p(X)=X^4P_p(1/X)$.
+\begin{theorem}
+The common polynomials of Theorem~\ref{th:main} exclude the
+Saito--Kurokawa Tate-root pattern, a Yoshida decomposition with
+rational elliptic traces, and the normalized symmetric cube of a
+rank-two parameter in characteristic zero.
+\end{theorem}
+\begin{proof}
+In the first pattern $p^3$ is a root of $Q_p$, paired with $p^4$.
+Direct substitution at 7, 11 and 13 gives a nonzero integer in each
+case. Already the root-modulus test at one of these primes prohibits
+a root of absolute value $p^3$.
+
+For the rational Yoshida pattern the two quadratic factors of $Q_p$
+each have constant term $m$. Their traces $u,v$ are algebraic
+integers, hence integers if rational. In particular
+\[
+ D_p=a_p^2-4(b_p-2m)=(u-v)^2 .
+\]
+At $p=7,11,13$ the three values are $8691264$, $172283904$ and
+$102115584$. They are nonsquares modulo $11,17,11$, respectively.
+There is also a direct irreducibility witness for $Q_7$. Its reduction
+modulo 19 admits neither a root nor a monic quadratic divisor.
+Gauss's lemma then excludes every proper factor over $\Q$.
+
+For the symmetric cube, write $t=z+z^{-1}$ for a normalized rank-two
+trace. The four normalized eigenvalues would be $z^{\pm1},z^{\pm3}$.
+Taking the first two elementary symmetric functions gives
+\[
+ a_p/\sqrt m=t(t^2-2),\qquad b_p/m=t^4-3t^2+2.
+\]
+Set $U=t^2$. At 7 the following two integer polynomials would have
+a common zero:
+\begin{align*}
+ A(U)&=823543U(U-2)^2-10816,\\
+ B(U)&=823543(U^2-3U+2)+523026.
+\end{align*}
+But the combination
+\begin{align*}
+ &(461873167U-644980973)A(U)\\
+ &\quad+(-461873167U^2+1106854140U+110224388)B(U)
+ =246175381295424
+\end{align*}
+is a nonzero constant in characteristic zero. This proves the claim.
+\end{proof}
+Each obstruction depends on a necessary local condition for the
+indicated lift. Irreducibility of a polynomial over $\Q$ at one
+Frobenius element has a different meaning from absolute irreducibility
+of a global $\ell$-adic representation. For the moment realization at $\ell=7$ the larger trace panel
+gives a stronger obstruction.
+
+\begin{theorem}\label{th:eisen}
+The four-dimensional $\Q_7$-realization of $M_{10}$ is irreducible.
+\end{theorem}
+\begin{proof}
+The trace calculation at 233 gives $a_p=71185284$ and
+$b_p=23623149428928502$. Thus \eqref{eq:P} gives
+\[
+ Q_{233}(X+4)\equiv X^4+21X^3+7X^2+42X+35\pmod {49}.
+\]
+The constant has 7-adic valuation one. All other nonleading
+coefficients vanish modulo seven. Eisenstein's criterion gives
+irreducibility over $\Q_7$. A proper invariant subspace would factor
+the characteristic polynomial of this Frobenius over $\Q_7$.
+\end{proof}
+This argument excludes every $2+1+1$ decomposition over $\Q_7$.
+Absolute irreducibility and the algebraic monodromy group require
+further information. The prime 233 is outside the two-operator
+comparison with $F$.
+
+\nextsec
+\section{The mod-seven elliptic partner}\label{sec:harder}
+Let $f$ be the rational normalized elliptic newform of weight 8, level
+30 and trivial character with $a_7(f)=512$. This condition identifies
+one of the six rational forms in that newspace. Its next good
+coefficient is $a_{11}(f)=5460$. The determinant of its two-dimensional
+system at $p\nmid30$ is $p^7$. The complementary Hodge indices $2,5$
+suggest adjoining the two Tate eigenvalues $p^2,p^5$. Their product
+is also $p^7$. This is the polynomial shape of a congruence of Harder
+type \cite{harder,fretwell}. The large-prime hypothesis
+$\ell>j+2k-2=8$ in the formulation of \cite[\S11.2]{dprt} fails at 7.
+We use the term for the shape of the comparison and make no
+divisibility claim for an algebraic critical value.
+
+\begin{theorem}\label{th:res}
+For every prime $11\le p\le499$ one has in $\F_7[T]$
+\[
+ P_p(M_{10},T)\equiv (1-p^2T)(1-p^5T)(1-a_p(f)T+p^7T^2).
+\]
+The gcd over these primes of all differences of the two independent
+integer coefficients is $672$. Both differences vanish modulo $49$ exactly at $p=11,127$ on this panel.
+\end{theorem}
+\begin{proof}
+Put $h=a_p(f)$, $u=p^2+p^5$. Multiplication of the two quadratics
+with constant coefficient 1 and leading coefficient $m$ gives trace
+$h+u$ and middle coefficient $2m+hu$. The cubic coefficient is
+$-m(h+u)$, and the quartic coefficient is $m^2$. It suffices to
+check the two differences
+\[
+ D_{1,p}=a_p-h-u,\qquad D_{2,p}=b_p-2m-hu .
+\]
+Use \eqref{eq:count} over the first two extensions for $(a_p,b_p)$ and
+the rational eigenbasis of the elliptic newspace for $h$. Reducing
+and multiplying yields Table~4. Taking successive integer gcds before
+reduction gives $672=2^5\cdot3\cdot7$. As a small independent check at
+11, $u\equiv4$, $h\equiv0$, and $2m\equiv1\pmod7$.
+The measured coefficients reduce to $(4,1)$. The full integer input
+and both mod-seven divisibilities are recorded in the kernel-checked panel.
+Filtering the same integer pairs by $49\mid D_{1,p},D_{2,p}$ gives
+the two primes stated. At 13 the differences are $-374304$ and
+$-3788401344$, so already the trace disagrees modulo 49.
+\end{proof}
+
+The comparison used 118 rational shapes, including other Harder
+partners, a split Tate system, and pairs of rational elliptic forms at
+levels dividing 30. Only the specified shape passed both coefficient
+tests at 7 throughout the panel. The enumeration assumes trivial
+character and rational eigenvalues. It tests unramified primes away
+from the residual characteristic. In particular the labeling coefficient
+$a_7(f)$ is absent from the congruence check itself.
+
+\clearpage
+\tabletitle{Table 4. Complete good-prime residual comparison through 499.}
+In each group, $h=a_p(f)\bmod7$. The columns $A,B$ give both
+$(a_p,b_p)\bmod7$ and the independently computed
+$(h+p^2+p^5,\,2p^7+h(p^2+p^5))\bmod7$. Read down each group.
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{rrrr@{\hspace{16pt}}rrrr@{\hspace{16pt}}rrrr}\toprule
+$p$&$h$&$A$&$B$&$p$&$h$&$A$&$B$&$p$&$h$&$A$&$B$\\\midrule
+% BEGIN harder
+11 & 0 & 4 & 1 & 151 & 5 & 2 & 0 & 331 & 3 & 4 & 0 \\
+13 & 2 & 2 & 5 & 157 & 2 & 2 & 6 & 337 & 6 & 1 & 0 \\
+17 & 1 & 1 & 6 & 163 & 5 & 6 & 2 & 347 & 5 & 2 & 0 \\
+19 & 3 & 3 & 3 & 167 & 5 & 5 & 5 & 349 & 5 & 5 & 5 \\
+23 & 0 & 1 & 4 & 173 & 1 & 1 & 3 & 353 & 4 & 4 & 6 \\
+29 & 1 & 3 & 4 & 179 & 0 & 4 & 1 & 359 & 0 & 1 & 4 \\
+31 & 3 & 3 & 6 & 181 & 2 & 2 & 5 & 367 & 1 & 1 & 6 \\
+37 & 2 & 3 & 6 & 191 & 0 & 1 & 4 & 373 & 5 & 6 & 2 \\
+41 & 6 & 6 & 5 & 193 & 6 & 3 & 4 & 379 & 6 & 1 & 0 \\
+43 & 1 & 3 & 4 & 197 & 3 & 5 & 1 & 383 & 6 & 6 & 3 \\
+47 & 2 & 2 & 3 & 199 & 3 & 3 & 6 & 389 & 5 & 2 & 0 \\
+53 & 6 & 3 & 4 & 211 & 0 & 2 & 2 & 397 & 2 & 2 & 3 \\
+59 & 2 & 2 & 6 & 223 & 5 & 5 & 5 & 401 & 4 & 5 & 1 \\
+61 & 2 & 2 & 3 & 227 & 2 & 2 & 6 & 409 & 6 & 6 & 6 \\
+67 & 1 & 5 & 5 & 229 & 2 & 2 & 3 & 419 & 2 & 2 & 5 \\
+71 & 0 & 2 & 2 & 233 & 1 & 2 & 5 & 421 & 4 & 6 & 3 \\
+73 & 0 & 0 & 6 & 239 & 0 & 2 & 2 & 431 & 3 & 0 & 6 \\
+79 & 5 & 6 & 2 & 241 & 5 & 5 & 6 & 433 & 1 & 1 & 5 \\
+83 & 5 & 5 & 5 & 251 & 5 & 5 & 5 & 439 & 0 & 0 & 3 \\
+89 & 6 & 6 & 3 & 257 & 1 & 1 & 3 & 443 & 5 & 6 & 2 \\
+97 & 0 & 0 & 5 & 263 & 0 & 4 & 1 & 449 & 1 & 3 & 4 \\
+101 & 1 & 1 & 6 & 269 & 4 & 4 & 6 & 457 & 2 & 3 & 6 \\
+103 & 5 & 5 & 3 & 271 & 6 & 6 & 3 & 461 & 5 & 5 & 5 \\
+107 & 5 & 6 & 2 & 277 & 6 & 3 & 4 & 463 & 5 & 0 & 5 \\
+109 & 0 & 4 & 1 & 281 & 5 & 0 & 5 & 467 & 5 & 5 & 3 \\
+113 & 4 & 6 & 3 & 283 & 6 & 6 & 6 & 479 & 4 & 4 & 6 \\
+127 & 1 & 3 & 4 & 293 & 1 & 1 & 5 & 487 & 5 & 2 & 0 \\
+131 & 5 & 5 & 3 & 307 & 6 & 6 & 5 & 491 & 3 & 5 & 1 \\
+137 & 1 & 5 & 5 & 311 & 0 & 0 & 6 & 499 & 3 & 4 & 0 \\
+139 & 3 & 3 & 5 & 313 & 4 & 4 & 3 &  &  &  &  \\
+149 & 4 & 5 & 1 & 317 & 2 & 3 & 6 &  &  &  &  \\
+% END harder
+\bottomrule\end{tabular}
+\end{center}
+\begin{conjecture}\label{conj:res}
+The congruence of Theorem~\ref{th:res} holds at every prime
+$p\nmid210$.
+\end{conjecture}
+Equivalently at the level of semisimplified residual systems, the
+proposed constituents are $\bar\chi^2$, $\bar\rho_f$, and
+$\bar\chi^5$, with $\bar\chi(\operatorname{Frob}_p)=p\bmod7$.
+A finite initial segment of rational primes need not distinguish two
+residual systems. A proof would require a determination of the residual
+representation or a comparison theorem with a verified sufficient set
+of tests. Even an all-prime polynomial identity would leave extension
+classes between the constituents undetermined.
+
+\nextsec
+\section{A cubic field obstruction at two}
+\begin{theorem}\label{th:two}
+For every prime $7\le p\le499$, the reduction of $P_p(M_{10},T)$
+in $\F_2[T]$ equals $(1+T)^4$. Let $\bar\rho$ be a continuous
+four-dimensional representation of $G_{\Q}$ over $\F_2$ unramified
+at finite primes outside $S=\{2,3,5\}$. If its Frobenius polynomials
+agree with these reductions at $7,11,13,17,19$, then
+$\bar\rho$ has no irreducible two-dimensional composition factor over $\F_2$.
+\end{theorem}
+\begin{proof}
+In \eqref{eq:P}, $p^7$ is odd. Both $a_p$ and $b_p$ are even in
+every one of the 92 moment records, giving $1+T^4=(1+T)^4$.
+The Lean declaration \texttt{Astra1002.modTwoPanel}
+checks all five coefficients of each recorded row.
+
+Suppose a two-dimensional constituent were irreducible. Its image
+in $\mathrm{GL}_2(\F_2)\simeq S_3$ acts transitively on the three
+nonzero vectors, since a fixed vector would span an invariant line.
+A point stabilizer thus cuts out a cubic field unramified outside $S$.
+Write its absolute discriminant as $2^a3^b5^c$. The local different
+exponent is at most $e-1+e v_p(e)$ for ramification index $e$.
+Summing with residue degrees over the local factors of a cubic gives
+$a\le3$, $b\le5$, $c\le2$. For every such absolute discriminant
+we enumerate both transitive cubic groups with PARI's \texttt{nflist}.
+Up to isomorphism this gives one cyclic cubic and 31 non-Galois
+cubics in total. For each defining polynomial in \texttt{fields.json},
+reduction at its recorded witness is an irreducible cubic, as one
+checks by trying all residues as roots. The witnesses are precisely
+the five indicated primes. For example, the cyclic cubic has defining
+polynomial $X^3-3X+1$, discriminant 81, and inert witness 7.
+An inert Frobenius acts as a three-cycle
+and contributes the factor $1+T+T^2$, contradicting the first assertion.
+\end{proof}
+
+The five primes lie in the range of Theorem~\ref{th:main}, so the
+same obstruction applies on both sides once the integral and
+ramification hypotheses are supplied. At each tested prime the
+polynomial determines unipotence but leaves the Jordan blocks
+undetermined. Globally even the semisimplification is open. For
+example, an element of order five in $\Sp_4(\F_2)\simeq S_6$ acts
+irreducibly in dimension four, since two has order four modulo five.
+Such a subgroup has no irreducible two-dimensional constituent.
+
+\nextsec
+\section{Orbit fields in the six-letter action}
+\begin{theorem}\label{th:census}
+Let $\bar\rho$ take values in $\Sp_4(\F_2)$, be unramified outside
+$S$, and have the moment polynomials modulo two at good primes
+through 79. In the faithful six-letter action no orbit field can be
+one of the 17,026 excluded fields in Table~5.
+\end{theorem}
+\begin{proof}
+The even-weight subspace of $\F_2^6$ modulo the all-ones line is
+symplectic for the dot product. The coordinate permutations act
+faithfully (the fifteen pairs give distinct nonzero classes).
+Since $|\Sp_4(\F_2)|=720$, this realizes the exceptional isomorphism
+with $S_6$. At each witness prime, Cayley--Hamilton applied to
+$(X+1)^4$ gives $\bar\rho(\operatorname{Frob}_p)^4=I$.
+Every cycle length on each orbit must therefore divide four.
+
+\par\noindent\begin{minipage}{\linewidth}
+\tabletitle{Table 5. Orbit fields unramified outside $S$ in the catalogue.}
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+Degree & Catalogued & Excluded & 2-group\\\midrule
+% BEGIN fields
+3 & 32 & 32 & 0 \\
+4 & 379 & 144 & 235 \\
+5 & 1506 & 1506 & 0 \\
+6 & 15344 & 15344 & 0 \\
+% END fields
+\bottomrule\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+For each defining polynomial the verifier computes its field
+discriminant and transitive group. For each group whose order has an
+odd prime divisor it factors the polynomial modulo the indicated $p$.
+Squarefree reduction ensures that the degrees give the Frobenius
+cycle lengths. Each of these rows has a degree failing to divide four.
+The largest witness is 79. Counts are of fields up to isomorphism;
+several fields may share a normal closure.
+\end{proof}
+
+\paragraph{Completeness of the comparison tables.}
+Applying PARI's \texttt{polredabs} separately to each source and
+comparing the resulting sets gives field-for-field equality with the
+complete Jones--Roberts tables of 1,506 quintics and 3,858
+imprimitive sextics \cite{jr}. Intransitive images embed in the
+product of their orbit actions. Primitive sextic actions of $A_5,S_5$
+also have quintic resolvents. The catalogue contains 574 primitive
+$A_6$ fields and 9,497 $S_6$ fields.
+Applying the catalogue exclusion to the spin system requires its residual
+polynomials at witnesses beyond 41.
+
+\begin{theorem}\label{th:hunter}
+Let $K$ be a primitive sextic field unramified outside $S$, tame at
+3 and 5, with $v_2(d_K)\le11$. Up to isomorphism, none has normal
+closure of group $A_6$ and precisely three have group $S_6$.
+Each has residue degrees $(1,5)$ at 7. If also
+$v_3(d_K),v_5(d_K)\le3$, both lists are empty.
+\end{theorem}
+\begin{proof}
+Write $D=|d_K|$. At a tame prime $p$ the discriminant exponent is
+$6-\sum_{v\mid p} f_v$. Equality with five requires total ramification,
+which is wild at 3. Thus the exponents at 3 and 5 are bounded by four
+and five, respectively. The coarser bounds $2^{11}3^55^5=1{,}555{,}200{,}000$
+and $2^{11}3^35^3=6{,}912{,}000$ are checked in Lean.
+
+For completeness, project the Minkowski lattice orthogonally to the
+complement of $1$. With squared length $\sum_\sigma |\sigma(\alpha)|^2$,
+its covolume is $\sqrt{D/6}$.
+The rank-five Hermite constant $2^{3/5}$ bounds the shortest nonzero
+projected length squared by $(8D/6)^{1/5}$. Lift a shortest vector,
+translate by an integer and choose its sign. This gives a generator
+by primitivity, with monic polynomial $x^6+\sum_{j=0}^5 c_jx^j$,
+$0\le c_5\le3$, and squared length bounded by
+$T=\lceil c_5^2/6+(8D/6)^{1/5}\rceil$.
+Newton identities with power-sum bounds $T^{k/2}$ for $k=2,3,4$
+bound $c_4,c_3,c_2$. The elementary symmetric means of the six
+root magnitudes give $|c_1|\le6(T/6)^{5/2}$ and $|c_0|\le(T/6)^3$.
+
+The local sieve allows generator indices divisible by $p$. A residue
+factor of degree $s$ and multiplicity $m$ accounts for places with
+$\sum e_v f_v=sm$ and $s\mid f_v$. Partitioning $m$ into $e_v$ repeated
+$f_v/s$ times bounds its different contribution by summing
+$f_v(e_v-1+e_vv_p(e_v))$, restricting to tame indices at odd $p$.
+For each surviving tuple the integer polynomial discriminant must
+be $\pm D$ times a nonzero square. Across 360 targets the search made
+2,435,476,084 discriminant evaluations. After removing roots at $\pm1$,
+150,233 pairs survived. PARI tests irreducibility, computes the maximal
+order, group and ramification, and identifies isomorphic fields by
+\texttt{polredabs}. The recorded enumeration and PARI time was 60.43\,s
+on an M1 Max, excluding setup. A rank-one transvection in characteristic two is an involution. It
+interchanges at most three pairs of letters, so its tame discriminant
+exponent is at most three. This smaller box gave 88,719,501 evaluations
+and no primitive fields. Table~6 gives the complete $S_6$ output.
+\end{proof}
+
+\begin{center}
+\tabletitle{Table 6. Canonical sextic generators, in ascending coefficient order.}
+\begin{tabular}{rcr}\toprule
+$d_K$ & $(c_0,\ldots,c_5)$ & Degrees at 7\\\midrule
+% BEGIN sextics
+103680000 & $(-6,-6,-6,-12,-9,-1)$ & $(1,5)$ \\
+25920000 & $(-4,8,-14,12,-4,-2)$ & $(1,5)$ \\
+1036800 & $(-1,-4,-2,6,-1,-2)$ & $(1,5)$ \\
+% END sextics
+\bottomrule\end{tabular}
+\end{center}
+A five-cycle contradicts the fourth-power condition at 7 in
+Theorem~\ref{th:census}. Applying this exhaustive exclusion to $M_{10}$
+requires the stated ramification hypotheses on its orbit field,
+in particular a proof of $v_2(d_K)\le11$.
+
+\nextsec
+\section{Ray classes and the first comparison layer}
+\paragraph{Independent counts for the solvable quintics.}
+For $D_5$ take each of the fifteen quadratic resolvents $K$.
+Tame residue units above 2 and 3 have order prime to five.
+At 5 the conductor exponent of an order-five character is at most
+$1+\lfloor5e/4\rfloor$ for absolute ramification index $e$, so the
+modulus $25\mathcal O_K$ suffices. In the exponent-five ray character
+space the invariant part has dimension one by descent (the base
+index is prime to five and the rational quintic character line is
+unique). The certified ray groups give anti-invariant dimension one
+for each imaginary resolvent and zero for each real one. This counts
+eight dihedral lines.
+
+For $F_{20}=C_5\rtimes C_4$ the rational exponent-four ray group at
+$240\infty$ is $C_4^2\times C_2^2$. The 48 characters of exact order
+four give 24 cyclic quartic resolvents. The modulus covers the
+quadratic and quartic characters at 2 (conductor dividing 16) and
+the tame parts at 3 and 5. Over each resolvent $K$, use the modulus
+$750\mathcal O_K$, covering the tame primes and the same local bound
+at 5 with $e\le4$. For a generator of $C_4$ compute the eigenspace
+dimensions $d_2,d_3$ for eigenvalues 2 and 3 on the exponent-five
+ray quotient. Duality interchanges these faithful characters. Summing
+$(5^{d_2}+5^{d_3}-2)/4$ over the certified ray groups gives 82 lines.
+Coprime splitting and conjugacy of complements give one quintic per
+closure in each count.
+
+\begin{theorem}\label{th:ray}
+Allow ramification at infinity. The maximal elementary abelian
+quotient of $G_S(2)$, the maximal pro-2 Galois group unramified at
+finite primes outside $S$, has rank four and finite conductor 120.
+Table~7 represents all its Frobenius classes.
+\end{theorem}
+\begin{proof}
+Quadratic Kummer theory gives the independent squareclasses
+$-1,2,3,5$ by sign and valuations. The fifteen nonempty products
+give all quadratic subfields. Their fundamental discriminants have
+absolute least common multiple 120. The signs below are the four
+Legendre symbols in this basis, computed by Euler's criterion.
+\end{proof}
+\par\noindent\begin{minipage}{\linewidth}
+\tabletitle{Table 7. Frobenius signs in $\Q(i,\sqrt2,\sqrt3,\sqrt5)$.}
+\begin{center}
+\begin{tabular}{crcr}\toprule
+Signs & $p$ & Signs & $p$\\\midrule
+% BEGIN ray
+$-+--$ & 7 & $++-+$ & 41 \\
+$--++$ & 11 & $----$ & 43 \\
+$+-+-$ & 13 & $+---$ & 53 \\
+$++--$ & 17 & $+-++$ & 61 \\
+$---+$ & 19 & $-+++$ & 71 \\
+$-++-$ & 23 & $+++-$ & 73 \\
+$+--+$ & 29 & $--+-$ & 83 \\
+$-+-+$ & 31 & $++++$ & 241 \\
+% END ray
+\bottomrule\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+
+\nextsec
+\begin{theorem}\label{th:tower}
+Let $K_1=\Q(i,\sqrt2,\sqrt3,\sqrt5)$ and let $K_2/K_1$ be the maximal
+elementary abelian 2-extension unramified outside places above $S$.
+Its relative 2-Selmer rank is 18 and $[K_2:\Q]=4{,}194{,}304$.
+Every $g\in\mathrm{Gal}(K_2/\Q)$ satisfies $g^4=1$. At each of the ten
+Hecke primes of Table~1 the residue degree doubles from two to four.
+\end{theorem}
+\begin{proof}
+The field $K_1$ is totally imaginary. The modulus $120\mathcal O_{K_1}$
+covers all quadratic characters with this support. At odd primes tame
+quadratic characters have conductor exponent at most one. At dyadic
+places $v(120)=3e\ge2e+1$, and Hensel's lemma makes units at depth
+$2e+1$ squares. PARI certifies the class and unit computation with
+\texttt{bnfcertify}. The ray group modulo squares has eighteen cyclic
+factors of order two. By class field theory its order gives
+$[K_2:K_1]=2^{18}$. Equivalently the ten places above $S$, unit rank
+seven and roots of unity supply eighteen independent $S$-unit
+squareclasses, exhausting the Kummer space. For each prime in Table~1,
+all primes above it in $K_1$ have degree two and nonzero class in the
+exponent-two ray quotient. Their relative Frobenius therefore has
+order two. Finally $K_2$ is stable under conjugation by maximality.
+The quotient and kernel of restriction to $K_1$ are elementary
+abelian, so $g^2$ lies in the kernel and $g^4=1$.
+\end{proof}
+Thus the residue-degree condition $f(\mathfrak Q/q)\le4$ of the
+Freitas--S\'anchez-Rodr\'iguez comparison leaves all eighteen
+dimensions at $K_2$, for every good prime. The first possible reduction
+by this test occurs at $K_3$ \cite[\S5]{fsr}.
+
+\section{Odd-prime residual images}
+\begin{theorem}\label{th:odd}
+For a prime $\ell$ in Table~8 suppose there is a residual representation
+into $\mathrm{GSp}_4(\F_\ell)$ with similitude $\bar\chi_\ell^7$
+and with the computed moment polynomials at the indicated unramified
+Frobenius elements. Its image is the full inverse image under similitude
+of $(\F_\ell^\times)^7$. In particular the image is full at
+$11,13,17,19,23$. At 29 it has index seven and maps onto
+$\mathrm{PGSp}_4(\F_{29})$.
+\end{theorem}
+\noindent\begin{minipage}{\linewidth}\begin{center}
+\tabletitle{Table 8. Frobenius witness primes and residual image indices.}
+\begin{tabular}{rrrrrr}\toprule
+$\ell$ & $X$ & $Y$ & $E_{1920}$ & $E_{720}$ & Index\\\midrule
+% BEGIN images
+11 & 13 & 23 & 13 & 13 & 1 \\
+13 & 43 & 23 & 7 & 7 & 1 \\
+17 & 11 & 13 & 7 & 11 & 1 \\
+19 & 7 & 11 & 7 & 7 & 1 \\
+23 & 31 & 7 & 7 & 7 & 1 \\
+29 & 31 & 7 & 7 & 7 & 7 \\
+% END images
+\bottomrule\end{tabular}
+\end{center}\end{minipage}
+\begin{proof}
+Set $f_p(x)=x^4P_p(1/x)\bmod\ell$. In column $X$ this quartic is
+irreducible. In column $Y$ its trace is nonzero and it has a simple
+linear factor. In column $E_h$ it is squarefree and $x^h\bmod f_p$
+is nonconstant. Thus $f_p$ is the minimal polynomial there and the
+projective order fails to divide $h$. These tests exclude the
+exceptional subgroups of projective order dividing 1920 or 720 at
+these primes. For the first five rows the multiplier is surjective
+since $\gcd(7,\ell-1)=1$. The two remaining witness conditions give
+surjectivity by \cite[Lemma~2.3 and Proposition~4.2]{banwait}.
+
+At 29 let $H$ be the image and $Z$ the central scalars. The squares
+and seventh powers together generate $\F_{29}^\times$, so $HZ$ has
+surjective multiplier. The same witnesses give $HZ=\mathrm{GSp}_4(\F_{29})$.
+Taking commutators gives $\Sp_4(\F_{29})\subset H$, since $Z$ is central
+and $\Sp_4(\F_{29})$ is perfect. The multiplier of $H$ has order four,
+giving the asserted index. Quotienting $HZ$ by $Z$ gives the projective claim.
+\end{proof}
+
+\section{A period comparison for the seventh moment}
+The period calculation concerns another motive and another kind of
+evidence. In the notation of the Bessel determinant literature
+\cite{broadhurst,zhou,periods}, use ordinary modified Bessel functions
+and unscaled integrals
+\[
+ J_{i,r}=\int_0^\infty I_0(t)^i K_0(t)^{7-i}t^{2r+1}\,dt,
+ \qquad m_{ij}=J_{i,0}J_{j,1}-J_{i,1}J_{j,0}.
+\]
+Rows here are indexed by the number of $I_0$ factors, beginning at
+zero. The determinant selected by the seventh-moment critical value
+uses rows 1 and 3. The period calculation tests
+\begin{equation}
+ m_{13}\ \stackrel{?}{=}\ \pi^2 L(M_7,3)/14 .\label{eq:period}
+\end{equation}
+Under the logarithmic change of variable $t=e^u$, one integration
+uses equally spaced nodes in $u$, the other panelwise Gauss--Legendre
+nodes. Across all twelve entries ($0\le i\le3$, $0\le r\le2$) the
+largest discrepancy is below $3.38\times10^{-63}$. Both give
+\[
+ m_{13}=0.8372521760968391188739313714398861176153867167969\ldots
+\]
+Two Mellin evaluations use Dirichlet coefficients reconstructed from
+prime data with the adopted seventh-moment completion. Each supplies
+an independent prediction of the same minor.
+
+\par\noindent\begin{minipage}{\linewidth}
+\tabletitle{Table 9. Seventh-moment reconstruction.}
+\begin{center}
+\small
+\begin{tabular}{rrr}\toprule
+Cutoff & $\pi^2 L(M_7,3)/14$ (rounded) & Absolute discrepancy\\\midrule
+% BEGIN period
+307 & 0.83725217609683911887393137143988615238 & $3.48\times10^{-35}$ \\
+499 & 0.83725217609683911887393137143988611762 & $8.70\times10^{-46}$ \\
+% END period
+\bottomrule\end{tabular}
+\end{center}
+\end{minipage}\par\medskip
+At cutoff 499 the absolute discrepancy is below $10^{-45}$.
+The two values share their first 44 digits after the decimal point.
+The unscaled residual in $14m_{13}-\pi^2L(M_7,3)$ is fourteen
+times larger. The bounded integer-relation search in Probe 989
+recovered the coefficient pair $(-14,1)$ as its positive control.
+
+The adjacent minor $m_{12}$ is approximately $0.37154551858$.
+Accurate integration alone supplies no expression for it in terms of
+the two critical values tested. The distinction matters for
+\eqref{eq:period}: identities for full Bessel period determinants and
+quadratic period pairings have theorems of their own
+\cite{zhou,periods}. A selected minor with a specified arithmetic
+normalization requires an additional critical-value comparison.
+Our quadratures have no interval enclosures and the Lean modules do
+not contain analytic definitions of $L$-values or Bessel functions.
+
+\nextsec
+\section{Formal certificates and reproducibility}
+For the modules in Table~10 the namespace is \texttt{Astra} followed by the probe number.
+The verifier reads the proposition recorded for each name in the
+original audits for 964 and 991. For 1002 it checks the panel
+proposition directly against the compiled declaration.
+\noindent\begin{minipage}{\linewidth}
+\tabletitle{Table 10. Selected Lean declarations used in the audit.}
+\begin{center}
+\small
+\begin{tabular}{rll}\toprule
+Probe & Declaration & Content of the declaration\\\midrule
+% BEGIN map
+991 & \texttt{pairProduct} & Expansion of two reciprocal quadratics \\
+991 & \texttt{traceSquare} & Second power sum of a reciprocal pair of pairs \\
+991 & \texttt{yoshidaWitnesses} & No integral pair traces at 7, 11, 13 \\
+991 & \texttt{skWitnesses} & Missing Tate root at 7, 11, 13 \\
+991 & \texttt{cubeWitness} & B\'ezout identity for the cube at 7 \\
+991 & \texttt{operators7} & Both matrix actions and spin conversion at 7 \\
+991 & \texttt{operators11} & Both matrix actions and spin conversion at 11 \\
+991 & \texttt{operators13} & Both matrix actions and spin conversion at 13 \\
+991 & \texttt{operators17} & Both matrix actions and spin conversion at 17 \\
+991 & \texttt{operators19} & Both matrix actions and spin conversion at 19 \\
+991 & \texttt{operators23} & Both matrix actions and spin conversion at 23 \\
+991 & \texttt{operators29} & Both matrix actions and spin conversion at 29 \\
+991 & \texttt{harderPanel} & Length and divisibility of the 91-row list \\
+964 & \texttt{newtonFour} & Newton identities through degree four \\
+964 & \texttt{quarticReciprocity} & Reciprocal product over a commutative ring \\
+964 & \texttt{quadraticDiscriminant} & Discriminant bound for an integer pair trace \\
+964 & \texttt{pairBounds} & Endpoint inequalities over the rationals \\
+964 & \texttt{ninthAtTwo} & Integral monic factor obstruction for moment 9 \\
+964 & \texttt{tenthAtSeven} & Integral monic factor obstruction for moment 10 \\
+964 & \texttt{symCubeBezout} & B\'ezout identity for the cube at 7 \\
+964 & \texttt{countedWitnesses} & Newton identities and margins at two inputs \\
+1002 & \texttt{modTwoPanel} & Length and coefficient parity of the 92 quartics \\
+% END map
+\bottomrule\end{tabular}
+\end{center}\end{minipage}\par
+In module 991 the first two lemmas expand reciprocal pairs; the next
+three give the nonsquare, missing-root and B\'ezout obstructions.
+Each \texttt{operators} lemma checks two cleared matrix actions and
+the spin-middle conversion at its prime. \texttt{harderPanel} proves
+length 91 and the two divisibilities for every row of its literal list.
+In module 964 the Newton and reciprocity identities are ring identities.
+The discriminant and pair-bound lemmas are inequalities; the two
+irreducibility declarations test monic factors over the integers.
+The last two declarations give the cube obstruction and two explicit
+Newton witnesses, one for each of moments nine and ten.
+
+The paper verifier reads the literal rows back against independent
+elliptic and moment records. All eight modules use only \texttt{Init} and
+compile with warnings as errors in Lean 4.36.0. Fresh kernel replay
+and the transitive axiom reports check the resulting declarations.
+The two modules from Probe 1004 certify elementary order and
+cyclotomic witnesses. Probe 1006 certifies the first operator at
+37 and 41. The verifier checks both second operators over the
+rationals. In module 1010, \texttt{generalBound} and \texttt{rankOneBound}
+certify the numerical discriminant bounds. Its conservation identity and
+the six declarations of module 1008 concern separate computations. The
+odd-image witnesses, Hunter enumeration and ray quotient are replayed
+by exact arithmetic outside Lean. PARI supplies the field and ray-class calculations.
+The external mathematical inputs include the moment trace formula,
+the quinary correspondence, the orbit data and local normalization.
+
+\nextsec
+\section{The global question}
+\begin{conjecture}\label{conj:global}
+For each $\ell$ the semisimplified $\ell$-adic realization of $M_{10}$
+is isomorphic to the semisimplified spin representation attached to
+$F$, in the weight-seven normalization of \eqref{eq:P}.
+\end{conjecture}
+This predicts equality of unramified polynomials for every
+$p\nmid30\ell$. The candidate passes an additional local test at the
+level primes: the automorphic spin denominators agree with the two
+odd moment cubics and the completed dyadic candidate. Recovering
+dyadic inertia on the motivic side would address a local question
+even in the absence of a global comparison. Conjecture~\ref{conj:res}
+asks for less information at each prime, but the reducible residual
+shape also makes a characteristic-zero lifting argument more delicate.
+Neither conjecture follows from the other without additional input.
+
+\paragraph{A rank-four Faltings--Serre comparison.}
+First establish integral symplectic realizations on both sides with
+the required coefficient field, residue field and ramification set.
+Theorems~\ref{th:census} and~\ref{th:hunter} exclude the primitive
+sextics in the stated tame range. A dyadic discriminant bound, control
+of odd inertia, and spin-side residual tests beyond 41 are still needed.
+In the proposed globally unipotent case the absolutely irreducible
+residual comparison of Brumer et al.\ \cite{bpptvy} is inapplicable.
+The 2-group comparison of \cite{fsr} requires the residual hypothesis
+on both systems. Theorem~\ref{th:tower} describes its second layer.
+Greni\'e's higher-dimensional comparison method requires constructing
+the comparison extension and exhibiting primes representing generators
+of its requisite cyclic subgroups \cite{grenie}. Equality of the full
+characteristic polynomials there would identify semisimplifications.
+A sufficient global comparison set has yet to be certified.
+
+\paragraph{An odd-prime lifting route.}
+Theorem~\ref{th:odd} supplies the large-image input at five candidate
+primes. A lifting argument in the spirit of Boxer--Calegari--Gee--Pilloni
+\cite{bcgp} would still need residual automorphy, a lifting theorem
+applicable to these Hodge weights and verified local deformation
+conditions. Identifying the resulting automorphic lift with the
+specified eigenline is a further comparison.
+
+\paragraph{Reproduction.}
+From the paper directory run \texttt{python3 verify\_paper.py}.
+The script requires PARI/GP (tested with 2.17.3) and Lean 4.36.0.
+It compares the ten printed tables with the JSON records of Probes
+964, 989, 991, 1002, 1004, 1006, 1008 and 1010, recomputes matrix actions and integer margins, and
+runs \verb|leanchecker --fresh| on temporary compiled modules. Select the PARI executable with \verb|--gp /path/to/gp|.
+The default replay includes the cubic enumeration, every field
+witness, both historical polynomial sets, both Hunter searches and the
+second ray layer. These require NumPy, SymPy, python-flint and a C++17
+clang compiler.
+With FLINT 3, a C++17 compiler and \texttt{pkg-config}, adding
+\verb|--recount| regenerates both extension traces at all 92 primes.
+The quinary computation uses
+\texttt{hecke\_ev\_4\_2\_30.dat} at revision \texttt{1324322c4db9}
+of \texttt{assaferan/omf5\_data} and implementation revision
+\texttt{f4d70561047c}. The replay uses the local probe JSON archives under
+\texttt{analysis/results} and the repository sources.
+\begingroup\small\raggedright
+\bibliographystyle{plain}\bibliography{references}
+\endgroup
+\end{document}
